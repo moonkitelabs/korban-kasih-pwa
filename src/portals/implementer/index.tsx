@@ -1,9 +1,10 @@
+import { useShallow } from 'zustand/react/shallow';
 import { createContext, useContext, useEffect, useState } from 'react';
 import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { Beef, Camera, CheckCircle2, ChevronRight, ClipboardList, CloudOff, CloudUpload, ListOrdered, Loader2, Minus, Plus, ScanLine, Upload, Video, Wifi, WifiOff } from 'lucide-react';
 import { useStore, toast } from '@/store/store';
 import { PhoneAppLayout, PersonaGate, Logo, type NavItem } from '@/app/layouts';
-import { Badge, Button, Card, cx, EmptyState, Field, Input, Notice, Progress, Select, StatusChip, Textarea } from '@/components/ui';
+import { Badge, Button, Card, cx, EmptyState, Field, Input, Notice, Progress, Select, Textarea } from '@/components/ui';
 import { Modal } from '@/components/overlays';
 import { DEMO_IMPLEMENTER_ID } from '@/demo/personas';
 import type { AnimalStatus } from '@/data/types';
@@ -195,7 +196,7 @@ function AnimalsList() {
                 <p className="truncate text-xs text-ink-3">{programmes.find((p) => p.id === a.programmeId)?.title} · {fillOf(a.tag)}/{a.capacity} {t('share')}</p>
               </div>
               <div className="flex flex-col items-end gap-1">
-                <StatusChip status={a.status} />
+                <AnimalChip status={a.status} />
                 {a.media.some((m) => !m.uploaded) && <span className="text-[11px] font-semibold text-warn">{a.media.filter((m) => !m.uploaded).length} pending</span>}
               </div>
               <ChevronRight className="h-4 w-4 text-ink-3" />
@@ -242,7 +243,7 @@ function AnimalDetail() {
   const a = useStore((s) => s.animals.find((x) => x.tag === tag));
   const p = useStore((s) => s.programmes.find((x) => x.id === a?.programmeId));
   const bookings = useStore((s) => s.bookings);
-  const queue = useStore((s) => s.uploadQueue.filter((q) => q.tag === tag));
+  const queue = useStore(useShallow((s) => s.uploadQueue.filter((q) => q.tag === tag)));
   const setStatus = useStore((s) => s.setAnimalStatus);
   const addMedia = useStore((s) => s.addMedia);
   const online = useStore((s) => s.online);
@@ -266,7 +267,7 @@ function AnimalDetail() {
           {flow.map((s, i) => {
             const done = idx > i;
             const active = idx === i + 1;
-            const next = idx === i;
+            const next = idx === i || (a.status === 'mengisi' && s === 'disembelih');
             return (
               <button
                 key={s}
@@ -325,6 +326,12 @@ function AnimalDetail() {
   );
 }
 
+function AnimalChip({ status }: { status: AnimalStatus }) {
+  const { t } = useT();
+  const tone = status === 'mengisi' ? 'warn' : status === 'sedia' ? 'info' : 'ok';
+  return <Badge tone={tone}>{t(STATUS_KEY[status])}</Badge>;
+}
+
 function QueueState({ state }: { state: 'waiting' | 'uploading' | 'done' }) {
   const { t } = useT();
   if (state === 'done') return <Badge tone="ok"><CheckCircle2 className="h-3 w-3" /> {t('done')}</Badge>;
@@ -364,7 +371,7 @@ function UploadQueue() {
 function ReportForm() {
   const { t } = useT();
   const animals = useMyAnimals();
-  const programmes = useStore((s) => s.programmes.filter((p) => animals.some((a) => a.programmeId === p.id)));
+  const programmes = useStore(useShallow((s) => s.programmes.filter((p) => animals.some((a) => a.programmeId === p.id))));
   const submit = useStore((s) => s.submitReport);
   const online = useStore((s) => s.online);
   const navigate = useNavigate();

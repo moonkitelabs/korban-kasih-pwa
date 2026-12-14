@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, CalendarClock, LogOut, Mail, RotateCcw } from 'lucide-react';
@@ -74,7 +75,7 @@ export default function MyBookings() {
 }
 
 function BookingList({ email, onLogout }: { email: string; onLogout: () => void }) {
-  const bookings = useStore((s) => s.bookings.filter((b) => b.payer.email.toLowerCase() === email));
+  const bookings = useStore(useShallow((s) => s.bookings.filter((b) => b.payer.email.toLowerCase() === email)));
   const programmes = useStore((s) => s.programmes);
   const navigate = useNavigate();
   const groups = new Map<string, typeof bookings>();

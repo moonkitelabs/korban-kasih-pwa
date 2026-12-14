@@ -1,6 +1,6 @@
 import { BRAND_NAME, WHATSAPP_NUMBER, antiScamText } from '@/brand';
 import { DEFAULT_FEES } from '@/lib/fees';
-import { allocate, buildInstalment, monthsFit } from '@/lib/booking';
+import { allocate, buildInstalment, monthsFit, reopenAnimals } from '@/lib/booking';
 import { addDays, addHours } from '@/lib/dates';
 import { bookingRef, mulberry32, token } from '@/lib/ids';
 import { SEED_AGENTS, SEED_IMPLEMENTERS, SEED_KOPERASI, SEED_ORGANISERS } from './organisers';
@@ -368,7 +368,10 @@ export function buildSeed(): SeedData {
     const b = bookings.find((x) => x.token === refundToken.token);
     if (b) {
       b.status = 'dipulangkan';
+      const freed = b.allocations.map((a) => a.tag);
       b.allocations = [];
+      const re = reopenAnimals(animals, freed, addDays(b.paidAt!, 2).toISOString(), 'Sistem');
+      animals.splice(0, animals.length, ...re);
       b.history.push({ status: 'dipulangkan', label: 'Bayaran dipulangkan (permintaan peserta)', at: addDays(b.paidAt!, 2).toISOString(), by: 'Penganjur' });
       const tx = transactions.find((t) => t.bookingRef === b.ref);
       if (tx) tx.refunded = true;

@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow';
 import { useMemo, useState } from 'react';
 import { Download, FileText, Mail, Printer, RotateCcw } from 'lucide-react';
 import { useStore, toast } from '@/store/store';
@@ -255,7 +256,7 @@ export function BookingDrawer({ bookingRef, onClose, actor = 'Penganjur' }: { bo
 }
 
 export function SettlementTable({ organiserId, admin }: { organiserId?: string; admin?: boolean }) {
-  const settlements = useStore((s) => s.settlements.filter((x) => !organiserId || x.organiserId === organiserId));
+  const settlements = useStore(useShallow((s) => s.settlements.filter((x) => !organiserId || x.organiserId === organiserId)));
   const organisers = useStore((s) => s.organisers);
   const markPaid = useStore((s) => s.markSettlementPaid);
   const rows = useTxRows();
@@ -342,7 +343,7 @@ export function StatementModal({ s, onClose }: { s: Settlement; onClose: () => v
 
 /** Foreign programmes: collected vs local cost */
 export function ForeignMargin({ organiserId }: { organiserId: string }) {
-  const programmes = useStore((s) => s.programmes.filter((p) => p.organiserId === organiserId && p.stream === 'luar_negara' && p.status === 'live'));
+  const programmes = useStore(useShallow((s) => s.programmes.filter((p) => p.organiserId === organiserId && p.stream === 'luar_negara' && p.status === 'live')));
   const animals = useStore((s) => s.animals);
   const rows = useTxRows((r) => r.organiser.id === organiserId);
   if (!programmes.length) return null;

@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow';
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, BadgeCheck, Building2, CreditCard, FileCheck2, Globe2, HandHeart, Home as HomeIcon, Landmark, MapPinned, PlayCircle, ShieldCheck, Users, Video } from 'lucide-react';
@@ -10,7 +11,7 @@ import { SampleTag } from '@/components/ui';
 
 export default function Home() {
   const programmes = useListedProgrammes();
-  const organisers = useStore((s) => s.organisers.filter((o) => o.status === 'approved'));
+  const organisers = useStore(useShallow((s) => s.organisers.filter((o) => o.status === 'approved')));
   const brand = useStore((s) => s.platform.brandName);
   const loc = useLocation();
   useEffect(() => {

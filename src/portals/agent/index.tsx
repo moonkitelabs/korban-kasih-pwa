@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow';
 import { useState } from 'react';
 import { Link, Route, Routes, useNavigate } from 'react-router-dom';
 import { AlertTriangle, ArrowRight, CheckCircle2, Clock, Copy, Download, FileImage, Film, FileText, Home, Hourglass, MessageCircle, Minus, Plus, ShoppingCart, Trophy, Users, Wallet } from 'lucide-react';
@@ -61,7 +62,7 @@ function HomeTab() {
   const agent = useAgent();
   const agents = useStore((s) => s.agents);
   const bookings = useStore((s) => s.bookings);
-  const links = useStore((s) => s.shareLinks.filter((l) => l.ownerType === 'agent' && l.ownerId === agent.code));
+  const links = useStore(useShallow((s) => s.shareLinks.filter((l) => l.ownerType === 'agent' && l.ownerId === agent.code)));
   const programmes = useStore((s) => s.programmes);
   const organisers = useStore((s) => s.organisers);
   const rows = useTxRows();
@@ -219,7 +220,7 @@ function BookForCustomer() {
 
 function Customers() {
   const agent = useAgent();
-  const bookings = useStore((s) => s.bookings.filter((b) => b.agentCode === agent.code));
+  const bookings = useStore(useShallow((s) => s.bookings.filter((b) => b.agentCode === agent.code)));
   const programmes = useStore((s) => s.programmes);
   const [tab, setTab] = useState<'semua' | 'menunggu_bayaran' | 'dibayar' | 'tamat_tempoh'>('semua');
   const list = [...bookings].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).filter((b) => tab === 'semua' || effectiveStatus(b) === tab);
@@ -332,7 +333,7 @@ function Materials() {
 }
 
 function Register() {
-  const organisers = useStore((s) => s.organisers.filter((o) => o.status === 'approved' && o.type !== 'angkasa'));
+  const organisers = useStore(useShallow((s) => s.organisers.filter((o) => o.status === 'approved' && o.type !== 'angkasa')));
   const registerAgent = useStore((s) => s.registerAgent);
   const navigate = useNavigate();
   const [f, setF] = useState({ name: '', phone: '', ic: '', bankName: 'Maybank', account: '', code: '' });

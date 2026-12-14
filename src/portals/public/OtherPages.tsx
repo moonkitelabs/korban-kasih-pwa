@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { AlertOctagon, ArrowRight, BadgeCheck, Building2, Check, FileCheck2, Landmark, MapPin, MessageCircle, Search, ShieldCheck, Users } from 'lucide-react';
@@ -87,7 +88,7 @@ export function OrganiserPage() {
 
 /* ---------------- Verified organisers list ---------------- */
 export function OrganisersList() {
-  const orgs = useStore((s) => s.organisers.filter((o) => o.status === 'approved' && o.type !== 'angkasa'));
+  const orgs = useStore(useShallow((s) => s.organisers.filter((o) => o.status === 'approved' && o.type !== 'angkasa')));
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <h1 className="text-3xl font-semibold">Penganjur disahkan</h1>

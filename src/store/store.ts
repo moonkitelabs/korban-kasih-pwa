@@ -20,7 +20,7 @@ import type {
   ShareLink,
   Transaction,
 } from '@/data/types';
-import { allocate, effectiveStatus } from '@/lib/booking';
+import { allocate, effectiveStatus, reopenAnimals } from '@/lib/booking';
 import { addHours, nowIso } from '@/lib/dates';
 import { bookingRef, token, uid } from '@/lib/ids';
 import { statusLabel } from '@/lib/labels';
@@ -231,6 +231,7 @@ export const useStore = create<DemoState>()(
 
       refundBooking: (ref, by) =>
         set((s) => ({
+          animals: reopenAnimals(s.animals, s.bookings.find((b) => b.ref === ref)?.allocations.map((a) => a.tag) ?? [], nowIso(), by),
           bookings: s.bookings.map((b) =>
             b.ref === ref
               ? { ...b, status: 'dipulangkan', allocations: [], history: [...b.history, { status: 'dipulangkan', label: 'Bayaran dipulangkan — yuran & komisen diterbalikkan', at: nowIso(), by }] }
@@ -528,7 +529,7 @@ export const useStore = create<DemoState>()(
     }),
     {
       name: 'qq-demo-store',
-      version: 3,
+      version: 4,
       storage: createJSONStorage(() => localStorage),
       partialize: (s) => {
         const { toasts: _t, ...rest } = s;

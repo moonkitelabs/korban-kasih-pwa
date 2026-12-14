@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow';
 import { useState } from 'react';
 import { Camera, MapPin, Truck } from 'lucide-react';
 import { useStore } from '@/store/store';
@@ -14,7 +15,7 @@ import { useOrg } from './useOrg';
 export function Bookings({ organiserId }: { organiserId?: string }) {
   const org = useOrg();
   const oid = organiserId ?? org!.id;
-  const programmes = useStore((s) => s.programmes.filter((p) => p.organiserId === oid));
+  const programmes = useStore(useShallow((s) => s.programmes.filter((p) => p.organiserId === oid)));
   const all = useStore((s) => s.bookings);
   const agents = useStore((s) => s.agents);
   const [status, setStatus] = useState('');
@@ -87,8 +88,8 @@ export function Finance({ organiserId }: { organiserId?: string }) {
 
 export function Reports() {
   const org = useOrg()!;
-  const programmes = useStore((s) => s.programmes.filter((p) => p.organiserId === org.id));
-  const reports = useStore((s) => s.reports.filter((r) => programmes.some((p) => p.id === r.programmeId)));
+  const programmes = useStore(useShallow((s) => s.programmes.filter((p) => p.organiserId === org.id)));
+  const reports = useStore(useShallow((s) => s.reports.filter((r) => programmes.some((p) => p.id === r.programmeId))));
   const implementers = useStore((s) => s.implementers);
   return (
     <div>

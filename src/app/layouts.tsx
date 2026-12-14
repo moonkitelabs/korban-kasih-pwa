@@ -246,7 +246,7 @@ export function PortalLayout({ nav, title, subtitle, status, accent }: { nav: Na
         </IconButton>
         <span className="truncate font-semibold">{title}</span>
       </header>
-      <main className="mx-auto max-w-[1280px] px-4 py-6 pb-24 md:px-8 md:py-8">
+      <main className="mx-auto w-full min-w-0 max-w-[1280px] px-4 py-6 pb-24 md:px-8 md:py-8">
         <Outlet />
       </main>
     </div>

@@ -137,7 +137,7 @@ export function ShareLinkCard({ title, path, waText, stats, sub, compact }: { ti
   const shown = publicUrl(path);
   const text = (waText ? waText + '\n' : '') + shown;
   return (
-    <div className="rounded-[18px] border border-line bg-white p-4">
+    <div className="min-w-0 rounded-[18px] border border-line bg-white p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="font-semibold leading-snug">{title}</p>

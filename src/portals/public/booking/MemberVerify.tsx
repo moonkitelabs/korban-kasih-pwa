@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow';
 import { useState } from 'react';
 import { BadgeCheck, Loader2, Mail, SearchCheck, UserX } from 'lucide-react';
 import { useStore } from '@/store/store';
@@ -7,7 +8,7 @@ import { DEMO_OTP } from '@/brand';
 import { maskEmail, maskIc } from '@/lib/ids';
 
 export function MemberVerify({ defaultKoperasiId, onVerified }: { defaultKoperasiId?: string; onVerified: (memberId: string) => void }) {
-  const koperasi = useStore((s) => s.koperasi.filter((k) => k.status === 'approved'));
+  const koperasi = useStore(useShallow((s) => s.koperasi.filter((k) => k.status === 'approved')));
   const members = useStore((s) => s.members);
   const verifiedId = useStore((s) => s.verifiedMemberId);
   const setVerified = useStore((s) => s.setVerifiedMember);

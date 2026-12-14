@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow';
 import { useState } from 'react';
 import { Check, Download, FileImage, FileText, Film, Lock, Plus, ShieldAlert, UserPlus, X } from 'lucide-react';
 import { useStore, toast } from '@/store/store';
@@ -16,8 +17,8 @@ import { useOrg } from './useOrg';
 /* ---------------- Links & promo ---------------- */
 export function LinksPage() {
   const org = useOrg()!;
-  const links = useStore((s) => s.shareLinks.filter((l) => l.organiserId === org.id && (l.ownerType === 'organiser' || l.ownerType === 'programme')));
-  const programmes = useStore((s) => s.programmes.filter((p) => p.organiserId === org.id && p.status === 'live'));
+  const links = useStore(useShallow((s) => s.shareLinks.filter((l) => l.organiserId === org.id && (l.ownerType === 'organiser' || l.ownerType === 'programme'))));
+  const programmes = useStore(useShallow((s) => s.programmes.filter((p) => p.organiserId === org.id && p.status === 'live')));
   const bookings = useStore((s) => s.bookings);
   const createLink = useStore((s) => s.createShareLink);
   const rows = useTxRows();
@@ -156,7 +157,7 @@ export function Agents() {
 /* ---------------- Implementers ---------------- */
 export function Implementers() {
   const org = useOrg()!;
-  const implementers = useStore((s) => s.implementers.filter((i) => i.organiserIds.includes(org.id)));
+  const implementers = useStore(useShallow((s) => s.implementers.filter((i) => i.organiserIds.includes(org.id))));
   const animals = useStore((s) => s.animals);
   const invite = useStore((s) => s.inviteImplementer);
   const [open, setOpen] = useState(false);

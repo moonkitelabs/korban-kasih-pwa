@@ -8,3 +8,7 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 );
+
+// Exposed for demo debugging / automated walkthroughs
+import { useStore } from './store/store';
+(window as unknown as { qqStore: typeof useStore }).qqStore = useStore;

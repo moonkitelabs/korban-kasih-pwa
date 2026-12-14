@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BadgeCheck, CalendarDays, MapPin, Users } from 'lucide-react';
+import { BadgeCheck, CalendarDays, MapPin } from 'lucide-react';
 import type { Organiser, Programme } from '@/data/types';
 import { useStore } from '@/store/store';
 import { minPrice, programmeFill } from '@/store/selectors';
@@ -132,4 +132,3 @@ export function StatCounter({ value, label, icon }: { value: string; label: stri
   );
 }
 
-export { Users };

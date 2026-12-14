@@ -59,15 +59,15 @@ export function IconButton({ label, className, children, ...rest }: ButtonHTMLAt
 /* ---------------- Card ---------------- */
 export function Card({ className, children, pad = true, ...rest }: React.HTMLAttributes<HTMLDivElement> & { pad?: boolean }) {
   return (
-    <div className={cx('rounded-[18px] border border-line bg-white', pad && 'p-5', className)} {...rest}>
+    <div className={cx('min-w-0 rounded-[18px] border border-line bg-white', pad && 'p-5', className)} {...rest}>
       {children}
     </div>
   );
 }
 export function CardHeader({ title, sub, action, icon }: { title: ReactNode; sub?: ReactNode; action?: ReactNode; icon?: ReactNode }) {
   return (
-    <div className="mb-4 flex items-start justify-between gap-3">
-      <div className="flex items-start gap-3">
+    <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+      <div className="flex min-w-0 items-start gap-3">
         {icon && <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-soft text-brand">{icon}</div>}
         <div>
           <h3 className="text-lg font-semibold leading-tight">{title}</h3>
@@ -266,7 +266,7 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
 /* ---------------- Tabs ---------------- */
 export function Tabs<T extends string>({ value, onChange, items, className }: { value: T; onChange: (v: T) => void; items: { value: T; label: ReactNode; count?: number }[]; className?: string }) {
   return (
-    <div role="tablist" className={cx('no-scrollbar flex gap-1 overflow-x-auto rounded-full bg-soft p-1', className)}>
+    <div role="tablist" className={cx('no-scrollbar flex gap-1 overflow-x-auto max-w-full rounded-full bg-soft p-1', className)}>
       {items.map((it) => (
         <button
           key={it.value}

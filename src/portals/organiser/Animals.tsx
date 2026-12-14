@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow';
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Camera, Printer, Shuffle, UserCog } from 'lucide-react';
@@ -12,10 +13,10 @@ import { useOrg } from './useOrg';
 
 export function Animals() {
   const org = useOrg()!;
-  const programmes = useStore((s) => s.programmes.filter((p) => p.organiserId === org.id && (p.status === 'live' || p.status === 'closed')));
+  const programmes = useStore(useShallow((s) => s.programmes.filter((p) => p.organiserId === org.id && (p.status === 'live' || p.status === 'closed'))));
   const animalsAll = useStore((s) => s.animals);
   const bookings = useStore((s) => s.bookings);
-  const implementers = useStore((s) => s.implementers.filter((i) => i.organiserIds.includes(org.id)));
+  const implementers = useStore(useShallow((s) => s.implementers.filter((i) => i.organiserIds.includes(org.id))));
   const setStatus = useStore((s) => s.setAnimalStatus);
   const assign = useStore((s) => s.assignImplementer);
   const autoAllocate = useStore((s) => s.autoAllocate);
@@ -116,9 +117,9 @@ export function Animals() {
 export function Lafaz() {
   const org = useOrg()!;
   const [params, setParams] = useSearchParams();
-  const programmes = useStore((s) => s.programmes.filter((p) => p.organiserId === org.id));
+  const programmes = useStore(useShallow((s) => s.programmes.filter((p) => p.organiserId === org.id)));
   const pids = new Set(programmes.map((p) => p.id));
-  const animals = useStore((s) => s.animals.filter((a) => pids.has(a.programmeId) && a.status !== 'diagihkan'));
+  const animals = useStore(useShallow((s) => s.animals.filter((a) => pids.has(a.programmeId) && a.status !== 'diagihkan')));
   const bookings = useStore((s) => s.bookings);
   const tag = params.get('tag') ?? animals.find((a) => a.status === 'sedia')?.tag ?? animals[0]?.tag;
   const a = animals.find((x) => x.tag === tag);

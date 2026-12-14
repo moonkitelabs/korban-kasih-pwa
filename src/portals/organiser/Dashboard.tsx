@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Beef, Clock, Hourglass, PieChart, Plus, Wallet } from 'lucide-react';
@@ -14,7 +15,7 @@ import { useOrg } from './useOrg';
 
 export function Dashboard() {
   const org = useOrg()!;
-  const programmes = useStore((s) => s.programmes.filter((p) => p.organiserId === org.id));
+  const programmes = useStore(useShallow((s) => s.programmes.filter((p) => p.organiserId === org.id)));
   const bookingsAll = useStore((s) => s.bookings);
   const animals = useStore((s) => s.animals);
   const rows = useTxRows((r) => r.organiser.id === org.id);

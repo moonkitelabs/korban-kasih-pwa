@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow';
 import { useState } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { Download, Gauge, Link2, Users } from 'lucide-react';
@@ -38,8 +39,8 @@ export default function KoperasiPortal() {
 
 function useKop() {
   const k = useStore((s) => s.koperasi.find((x) => x.id === DEMO_KOPERASI_ID))!;
-  const bookings = useStore((s) => s.bookings.filter((b) => b.koperasiId === DEMO_KOPERASI_ID));
-  const members = useStore((s) => s.members.filter((m) => m.koperasiId === DEMO_KOPERASI_ID));
+  const bookings = useStore(useShallow((s) => s.bookings.filter((b) => b.koperasiId === DEMO_KOPERASI_ID)));
+  const members = useStore(useShallow((s) => s.members.filter((m) => m.koperasiId === DEMO_KOPERASI_ID)));
   return { k, bookings, members };
 }
 

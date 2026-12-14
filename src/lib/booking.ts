@@ -105,6 +105,15 @@ function nextTag(animals: Animal[], type: Animal['type']) {
   return `${prefix}-${String(max + 1).padStart(3, '0')}`;
 }
 
+/** After a refund frees slots, a full (not yet slaughtered) shared animal goes back to 'mengisi'. */
+export function reopenAnimals(animals: Animal[], tags: string[], at: string, by: string): Animal[] {
+  return animals.map((a) =>
+    tags.includes(a.tag) && a.status === 'sedia' && a.capacity > 1 && !a.wholeBookingRef
+      ? { ...a, status: 'mengisi', history: [...a.history, { status: 'mengisi', label: 'Slot dibuka semula selepas pemulangan', at, by }] }
+      : a,
+  );
+}
+
 export function animalFill(animal: Animal, bookings: Booking[]) {
   let n = 0;
   for (const b of bookings) for (const a of b.allocations) if (a.tag === animal.tag) n++;
@@ -185,7 +194,11 @@ export function allocate(
       if (!a) a = make();
       const n = (fill.get(a.tag) ?? 0) + 1;
       fill.set(a.tag, n);
-      allocations.push({ tag: a.tag, shareNo: n });
+      // lowest free slot number (slots can be freed by refunds)
+      const used = new Set([...bookings.flatMap((b) => b.allocations), ...allocations].filter((x) => x.tag === a!.tag).map((x) => x.shareNo));
+      let slot = 1;
+      while (used.has(slot)) slot++;
+      allocations.push({ tag: a.tag, shareNo: slot });
       if (n >= a.capacity) markFull(a);
     }
   }

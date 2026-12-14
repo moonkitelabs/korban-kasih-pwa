@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ExternalLink, Lock, Pencil, Plus, Send } from 'lucide-react';
@@ -13,7 +14,7 @@ import { useOrg } from './useOrg';
 export function ProgrammeList({ base = '/penganjur' }: { base?: string }) {
   const org = useOrg();
   const orgId = org?.id ?? 'org_angkasa';
-  const programmes = useStore((s) => s.programmes.filter((p) => p.organiserId === orgId && p.status !== 'closed'));
+  const programmes = useStore(useShallow((s) => s.programmes.filter((p) => p.organiserId === orgId && p.status !== 'closed')));
   const bookings = useStore((s) => s.bookings);
   return (
     <div>

@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow';
 import { useMemo, useState } from 'react';
 import { Route, Routes, useNavigate } from 'react-router-dom';
 import { AlertTriangle, BadgeCheck, Banknote, Building2, CheckCircle2, ClipboardCheck, Cog, FileText, Gauge, Layers, Link2, ListChecks, MessageSquareWarning, Percent, Receipt, Users, Wallet, XCircle } from 'lucide-react';
@@ -186,7 +187,7 @@ function OrgApproval({ o }: { o: Organiser }) {
   const update = useStore((s) => s.updateOrganiser);
   const [doc, setDoc] = useState<string | null>(null);
   const [reject, setReject] = useState(false);
-  const progs = useStore((s) => s.programmes.filter((p) => p.organiserId === o.id && p.status === 'submitted'));
+  const progs = useStore(useShallow((s) => s.programmes.filter((p) => p.organiserId === o.id && p.status === 'submitted')));
   const docSel = o.documents.find((d) => d.id === doc);
   const allChecked = o.documents.every((d) => d.status === 'disahkan');
   return (
@@ -214,8 +215,8 @@ function OrgApproval({ o }: { o: Organiser }) {
           </Button>
         </div>
       </div>
-      <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_1.2fr]">
-        <div>
+      <div className="mt-4 grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <div className="min-w-0">
           <p className="mb-2 text-sm font-semibold">Senarai semak dokumen</p>
           <ul className="space-y-2">
             {o.documents.map((d) => (
@@ -573,7 +574,7 @@ function FeeInput({ v, onChange, label }: { v: FeeAmount; onChange: (f: FeeAmoun
 function FeeSettingsPage() {
   const fees = useStore((s) => s.fees);
   const setFees = useStore((s) => s.setFees);
-  const organisers = useStore((s) => s.organisers.filter((o) => o.status === 'approved'));
+  const organisers = useStore(useShallow((s) => s.organisers.filter((o) => o.status === 'approved')));
   const setOverride = useStore((s) => s.setOrgFeeOverride);
   const rows = useTxRows();
   const [draft, setDraft] = useState<FeeSettings>(JSON.parse(JSON.stringify(fees)));
