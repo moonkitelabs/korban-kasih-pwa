@@ -360,7 +360,11 @@ export const useStore = create<DemoState>()(
         set((s) => {
           const agents = s.agents.map((a) =>
             a.code === code
-              ? { ...a, organiserLinks: a.organiserLinks.map((l) => (l.organiserId === organiserId ? { ...l, status } : l)) }
+              ? {
+                  ...a,
+                  status: status === 'approved' && a.status === 'pending' && !a.platformLevel ? 'active' : a.status,
+                  organiserLinks: a.organiserLinks.map((l) => (l.organiserId === organiserId ? { ...l, status } : l)),
+                }
               : a,
           );
           const newLinks: ShareLink[] =
@@ -409,7 +413,12 @@ export const useStore = create<DemoState>()(
           };
         }),
       registerAgent: (a) =>
-        set((s) => ({ agents: [...s.agents, { ...a, status: 'pending', createdAt: nowIso(), commissionPaid: 0 }], newAgentCode: a.code })),
+        set((s) => {
+          let code = a.code;
+          let n = 2;
+          while (s.agents.some((x) => x.code === code)) code = `${a.code}${n++}`;
+          return { agents: [...s.agents, { ...a, code, status: 'pending', createdAt: nowIso(), commissionPaid: 0 }], newAgentCode: code };
+        }),
       inviteImplementer: (i) => set((s) => ({ implementers: [...s.implementers, { ...i, id: uid('imp'), status: 'dijemput' }] })),
 
       setOnline: (v) =>
